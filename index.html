@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Французский бульдог — интерактивная инфографика · Кравченко И.Л.</title>
+<meta name="description" content="Естественно-научная интерактивная инфографика о французских бульдогах: биология породы, интересные факты и причины выбрать именно её.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyan:#00C8EA;
+  --cyan-deep:#00A9CC;
+  --cyan-soft:#33D6F1;
+  --ink:#141414;
+  --ink-2:#1f1f1f;
+  --paper:#ffffff;
+  --display:'Oswald','Impact','Arial Narrow',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'Roboto Mono','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--cyan);
+  color:var(--ink);
+  overflow-x:hidden;
+  position:relative;
+  line-height:1.5;
+}
+/* ---------- grain / noise overlay ---------- */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:.16;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* cyan base with a soft light source */
+.bg-glow{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(120% 90% at 70% 10%, var(--cyan-soft) 0%, var(--cyan) 45%, var(--cyan-deep) 100%);}
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:6px;width:0;background:var(--ink);z-index:10000}
+/* ---------- header ---------- */
+header{
+  position:fixed;top:6px;left:0;right:0;z-index:9000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(16px,4vw,48px);
+}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  font-size:clamp(15px,2vw,20px);color:var(--paper);text-shadow:2px 2px 0 var(--ink);
+  display:flex;align-items:center;gap:10px}
+.brand .dot{width:14px;height:14px;background:var(--ink);border-radius:50%;display:inline-block}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav button{
+  font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);
+  padding:7px 12px;cursor:pointer;transition:transform .12s,background .12s,color .12s;font-weight:500;
+}
+nav button:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+@media(max-width:820px){
+  header{flex-direction:column;align-items:flex-start;gap:8px}
+  nav{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:6px;padding-bottom:2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav button{white-space:nowrap;flex:none;font-size:11px;padding:6px 10px}
+}
+/* ---------- layout ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section{position:relative;padding:clamp(60px,9vw,120px) 0}
+.kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:13px;
+  color:var(--ink);display:inline-block;margin-bottom:18px;font-weight:500}
+.kicker::before{content:"// ";opacity:.6}
+h2.sec{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,6vw,72px);line-height:.95;letter-spacing:.01em;color:var(--paper);
+  text-shadow:3px 3px 0 var(--ink);margin-bottom:8px}
+.sec-note{font-family:var(--mono);font-size:13px;color:var(--ink);opacity:.75;margin-bottom:34px}
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(34px,9.4vw,118px);line-height:.94;color:var(--paper);
+  text-shadow:5px 5px 0 var(--ink);letter-spacing:.005em;overflow-wrap:break-word}
+.hero h1 .l2{color:var(--ink);text-shadow:5px 5px 0 var(--paper);display:block}
+.hero .sub{font-family:var(--mono);font-size:clamp(13px,1.6vw,16px);margin-top:22px;max-width:560px;color:var(--ink)}
+.hero .meta{margin-top:14px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.hero-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.03em;
+  font-size:16px;padding:14px 22px;border:3px solid var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.ghost:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn.solid:hover{box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translate(0,0);box-shadow:2px 2px 0 var(--ink)}
+/* hero dogs */
+.hero-art{position:relative;height:min(70vh,560px)}
+.dog{position:absolute;will-change:transform}
+.dog img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(4px 6px 0 rgba(20,20,20,.25))}
+.dog.hero-d{width:64%;left:18%;top:6%;animation:float 5.5s ease-in-out infinite}
+.dog.head-d{width:34%;left:0%;bottom:2%;animation:sway 4.5s ease-in-out infinite}
+.dog.side-d{width:40%;right:0%;bottom:6%;animation:float 6.5s ease-in-out infinite .5s}
+@media(max-width:900px){
+  .hero{padding-top:158px}
+  .hero h1{font-size:clamp(26px,8vw,40px);line-height:1.02}
+  .hero-grid{gap:8px}
+  .hero-art{height:230px;margin-top:34px}
+  .dog.hero-d{width:40%;left:30%;top:0;animation:none;transform:none}
+  .dog.head-d{width:26%;left:0;bottom:0;animation:none;transform:none}
+  .dog.side-d{width:30%;right:0;bottom:0;animation:none;transform:none}
+  .hero .sub{font-size:14px}
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-12px) rotate(-3deg)}}
+/* ---------- marquee ---------- */
+.marquee{border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);
+  background:var(--ink);overflow:hidden;padding:14px 0}
+.marquee .track{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:scroll 22s linear infinite}
+.marquee .track span{font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(22px,3.4vw,40px);color:var(--cyan);display:flex;align-items:center;gap:24px;letter-spacing:.02em}
+.marquee .track b{color:var(--paper);font-family:var(--mono);font-size:.55em;font-weight:400}
+.marquee .track .md{width:34px;height:34px;display:inline-block}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--paper);border:3px solid var(--ink);padding:22px 18px;position:relative;overflow:hidden}
+.stat .num{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--ink)}
+.stat .num small{font-size:.4em;font-family:var(--mono);font-weight:500}
+.stat .lab{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:8px;color:var(--ink);opacity:.8}
+.stat .bar{height:8px;background:var(--cyan);margin-top:14px;border:1px solid var(--ink)}
+.stat .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.stat .em{position:absolute;right:-6px;bottom:-10px;width:70px;opacity:.14}
+.stat .em img{width:100%}
+/* ---------- accordion (biology) ---------- */
+.acc{display:flex;flex-direction:column;gap:12px;max-width:900px}
+.acc-item{border:3px solid var(--ink);background:var(--paper)}
+.acc-head{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  background:var(--paper);border:none;padding:18px 20px;cursor:pointer;font-family:var(--display);
+  font-weight:600;text-transform:uppercase;font-size:clamp(18px,2.6vw,26px);color:var(--ink);letter-spacing:.02em}
+.acc-head .idx{font-family:var(--mono);font-size:14px;background:var(--ink);color:var(--paper);
+  width:34px;height:34px;display:grid;place-items:center;flex:none;font-weight:500}
+.acc-head .plus{margin-left:auto;font-family:var(--display);font-size:30px;line-height:1;flex:none;transition:transform .3s;font-weight:700}
+.acc-item.open .acc-head{background:var(--ink);color:var(--paper)}
+.acc-item.open .acc-head .plus{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-inner{padding:20px 22px 26px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}
+@media(max-width:760px){.acc-inner{grid-template-columns:1fr}}
+.acc-inner p{font-size:15px;color:var(--ink);margin-bottom:10px}
+.acc-inner .tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;
+  letter-spacing:.05em;background:var(--cyan);border:2px solid var(--ink);padding:3px 8px;margin:0 6px 6px 0}
+.diagram{background:var(--cyan);border:2px dashed var(--ink);padding:14px;display:grid;place-items:center;min-height:150px}
+.diagram svg{width:100%;height:auto;max-width:240px}
+.dcap{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:8px;text-align:center;opacity:.8}
+/* ---------- facts grid / flip ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+.flip{perspective:1200px;height:230px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.f .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--ink);
+  display:flex;flex-direction:column;justify-content:center;padding:20px}
+.face.front{background:var(--ink);color:var(--paper)}
+.face.front .fn{font-family:var(--display);font-weight:700;font-size:60px;line-height:1;color:var(--cyan)}
+.face.front .ft{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:10px;opacity:.85}
+.face.front .hint{position:absolute;bottom:12px;right:14px;font-family:var(--mono);font-size:10px;opacity:.5}
+.face.back{background:var(--paper);transform:rotateY(180deg);color:var(--ink)}
+.face.back p{font-size:14px}
+.face.back .bt{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:16px;margin-bottom:8px;color:var(--ink)}
+/* ---------- why choose ---------- */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+.why-list{display:flex;flex-direction:column;gap:12px}
+.reason{border:3px solid var(--ink);background:var(--paper);padding:14px 16px;display:flex;gap:14px;align-items:flex-start;
+  cursor:pointer;transition:transform .15s,background .15s}
+.reason:hover{transform:translateX(6px)}
+.reason.on{background:var(--ink);color:var(--paper)}
+.reason .chk{width:26px;height:26px;border:2px solid currentColor;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:700;transition:background .15s}
+.reason.on .chk{background:var(--cyan);color:var(--ink)}
+.reason .rt{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:18px;letter-spacing:.02em}
+.reason .rd{font-size:13px;font-family:var(--mono);opacity:.85;margin-top:3px}
+.why-art{position:relative;height:420px;display:grid;place-items:center}
+.why-art .playful{width:80%;animation:float 5s ease-in-out infinite}
+.why-art .playful img{width:100%;filter:drop-shadow(5px 8px 0 rgba(20,20,20,.25))}
+.why-art .ring{position:absolute;width:78%;aspect-ratio:1;border:3px dashed var(--ink);border-radius:50%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- care checklist ---------- */
+.care{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:860px}
+@media(max-width:640px){.care{grid-template-columns:1fr}}
+.care .ci{border:3px solid var(--ink);background:var(--paper);padding:16px;display:flex;gap:12px;align-items:flex-start}
+.care .ci b{font-family:var(--display);text-transform:uppercase;font-size:15px;display:block;margin-bottom:4px}
+.care .ci span{font-size:13px}
+.care .ci .ico{font-family:var(--display);font-weight:700;background:var(--cyan);border:2px solid var(--ink);
+  width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:16px}
+/* ---------- random fact widget ---------- */
+.rf{background:var(--ink);color:var(--paper);border:3px solid var(--ink);padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.rf .rfd{width:120px;flex:none}
+.rf .rfd img{width:100%;animation:sway 4s ease-in-out infinite}
+.rf .rftxt{flex:1;min-width:240px}
+.rf .rftxt .rlab{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}
+.rf .rftxt .rfbody{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,30px);text-transform:uppercase;line-height:1.05;margin-top:8px;min-height:2.2em}
+/* ---------- moodboard ---------- */
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.sw{width:84px;height:84px;border:3px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:6px}
+.sw span{font-family:var(--mono);font-size:10px;background:var(--paper);padding:1px 4px;color:var(--ink)}
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.refs{grid-template-columns:1fr}}
+.ref{border:3px solid var(--ink);background:var(--paper);padding:16px}
+.ref b{font-family:var(--display);text-transform:uppercase;font-size:15px;display:block;margin-bottom:6px}
+.ref p{font-size:13px}
+.ref a{color:var(--ink);font-family:var(--mono);font-size:12px;word-break:break-all}
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--paper);padding:40px 0;text-align:center;font-family:var(--mono);font-size:13px}
+footer .big{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,6vw,64px);color:var(--cyan);letter-spacing:.02em}
+footer .row{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:14px;flex-wrap:wrap}
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+/* back to top */
+#top{position:fixed;right:18px;bottom:18px;z-index:9000}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div id="progress"></div>
+
+<header>
+  <div class="brand"><span class="dot"></span>Кравченко И.Л. · 1-МГ-2</div>
+  <nav>
+    <button data-go="#stats">Цифры</button>
+    <button data-go="#bio">Биология</button>
+    <button data-go="#facts">Факты</button>
+    <button data-go="#why">Почему</button>
+    <button data-go="#care">Уход</button>
+    <button data-go="#board">Мудборд</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero wrap" id="top-sec">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">естественно-научная инфографика · биология</span>
+      <h1>Французский<span class="l2">бульдог</span></h1>
+      <p class="sub">Интерактивный лендинг о породе через призму биологии: почему у них плоская морда, как наследуется окрас, почему они мёрзнут и храпят — и за что породу выбирают тысячи городских жителей.</p>
+      <p class="meta">Кравченко Иван Леонидович · СПбГУПТД · Задание 4 · 2026</p>
+      <div class="hero-cta">
+        <button class="btn solid" data-go="#stats">Листать вниз ↓</button>
+        <button class="btn ghost" id="heroFact">Случайный факт ⚡</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="ring" style="position:absolute;left:50%;top:50%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed rgba(20,20,20,.35);border-radius:50%;animation:spin 30s linear infinite"></div>
+      <div class="dog hero-d"><img src="assets/bulldog-hero.png" alt="Французский бульдог"></div>
+      <div class="dog head-d"><img src="assets/bulldog-head.png" alt="Морда бульдога"></div>
+      <div class="dog side-d"><img src="assets/bulldog-side.png" alt="Бульдог в профиль"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="track" id="track"></div>
+</div>
+
+<!-- STATS -->
+<section class="wrap" id="stats">
+  <span class="kicker reveal">порода в цифрах</span>
+  <h2 class="sec reveal">Размер и биология</h2>
+  <p class="sec-note reveal">Компактный молосский тип — малый рост при плотном костяке. Наводишь — считает.</p>
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="num"><span class="count" data-to="33">0</span> <small>см</small></div>
+      <div class="lab">Высота в холке (27–35)</div>
+      <div class="bar"><i data-w="42"></i></div>
+      <div class="em"><img src="assets/bulldog-side.png" alt=""></div>
+    </div>
+    <div class="stat reveal">
+      <div class="num"><span class="count" data-to="14">0</span> <small>кг</small></div>
+      <div class="lab">Вес взрослой особи (до)</div>
+      <div class="bar"><i data-w="55"></i></div>
+      <div class="em"><img src="assets/bulldog-hero.png" alt=""></div>
+    </div>
+    <div class="stat reveal">
+      <div class="num"><span class="count" data-to="11">0</span> <small>лет</small></div>
+      <div class="lab">Средняя длительность жизни</div>
+      <div class="bar"><i data-w="70"></i></div>
+      <div class="em"><img src="assets/bulldog-playful.png" alt=""></div>
+    </div>
+    <div class="stat reveal">
+      <div class="num"><span class="count" data-to="3">0</span> <small>щенка</small></div>
+      <div class="lab">Помёт (обычно 2–4)</div>
+      <div class="bar"><i data-w="30"></i></div>
+      <div class="em"><img src="assets/bulldog-head.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIOLOGY ACCORDION -->
+<section class="wrap" id="bio">
+  <span class="kicker reveal">раздел биологии · нажми, чтобы открыть</span>
+  <h2 class="sec reveal">Что под шерстью</h2>
+  <p class="sec-note reveal">Каждый пункт — это анатомия, физиология или генетика породы. Клик по строке открывает и закрывает раздел.</p>
+  <div class="acc reveal">
+
+    <div class="acc-item">
+      <button class="acc-head"><span class="idx">01</span> Брахицефалия: плоская морда <span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <div>
+          <p>Французский бульдог — брахицефал: череп укорочен в длину, верхняя челюсть короткая, а мягкие ткани носа и глотки остаются в объёме «обычной» собаки. Отсюда характерный профиль и храп.</p>
+          <p>Сужённые ноздри и удлинённое нёбное небо образуют <b>синдром брахицефальной обструкции</b> — дыхание затруднено, а перегрев наступает быстрее.</p>
+          <span class="tag">анатомия черепа</span><span class="tag">дыхание</span><span class="tag">теплообмен</span>
+        </div>
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 240 120">
+              <text x="6" y="16" font-family="monospace" font-size="10" fill="#141414">обычная морда</text>
+              <path d="M6 40 L120 40 L150 52 L150 66 L120 74 L6 74 Z" fill="#fff" stroke="#141414" stroke-width="3"/>
+              <circle cx="142" cy="58" r="4" fill="#141414"/>
+              <text x="6" y="100" font-family="monospace" font-size="10" fill="#141414">брахицефал</text>
+              <path d="M6 92 L96 92 L104 100 L104 110 L96 116 L6 116 Z" fill="#141414"/>
+              <circle cx="98" cy="104" r="4" fill="#00C8EA"/>
+            </svg>
+          </div>
+          <div class="dcap">укорочение лицевой части черепа</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-head"><span class="idx">02</span> Генетика окрасов <span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <div>
+          <p>Базовые окрасы задаются несколькими локусами. Тигровый (brindle) — доминантный, палевый/fawn — рецессивный. «Голубой» и « isolabella» — редкие разведения за счёт рецессивного разбавления пигмента.</p>
+          <p>Скрещивание двух носителей рецессивного гена даёт ~25% потомков с этим признаком — классическое менделевское расщепление.</p>
+          <span class="tag">K-локус</span><span class="tag">доминирование</span><span class="tag">рецессив</span>
+        </div>
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 200 200">
+              <rect x="40" y="40" width="120" height="120" fill="none" stroke="#141414" stroke-width="3"/>
+              <line x1="100" y1="40" x2="100" y2="160" stroke="#141414" stroke-width="2"/>
+              <line x1="40" y1="100" x2="160" y2="100" stroke="#141414" stroke-width="2"/>
+              <text x="55" y="30" font-family="monospace" font-size="14" fill="#141414">B</text>
+              <text x="125" y="30" font-family="monospace" font-size="14" fill="#141414">b</text>
+              <text x="20" y="75" font-family="monospace" font-size="14" fill="#141414">B</text>
+              <text x="20" y="135" font-family="monospace" font-size="14" fill="#141414">b</text>
+              <rect x="42" y="42" width="56" height="56" fill="#141414"/>
+              <rect x="102" y="42" width="56" height="56" fill="#141414"/>
+              <rect x="42" y="102" width="56" height="56" fill="#141414"/>
+              <rect x="102" y="102" width="56" height="56" fill="#00C8EA"/>
+              <text x="118" y="135" font-family="monospace" font-size="12" fill="#141414">bb</text>
+            </svg>
+          </div>
+          <div class="dcap">решётка Пеннета · 3:1</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-head"><span class="idx">03</span> Терморегуляция <span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <div>
+          <p>Собаки охлаждаются через panting — частое дыхание. У брахицефалов дыхательный путь укорочен и сужен, поэтому теплоотвод работает хуже: в жару риск теплового удара выше.</p>
+          <p>Тонкая короткая шерсть и мало подкожного жира = быстро мёрзнут зимой. Комфорт — умеренный климат без экстремумов.</p>
+          <span class="tag">физиология</span><span class="tag">panting</span><span class="tag">климат</span>
+        </div>
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 200 120">
+              <rect x="20" y="30" width="12" height="70" fill="#fff" stroke="#141414" stroke-width="3"/>
+              <rect x="20" y="60" width="12" height="40" fill="#141414"/>
+              <circle cx="26" cy="95" r="12" fill="#141414" stroke="#141414" stroke-width="3"/>
+              <text x="50" y="45" font-family="monospace" font-size="11" fill="#141414">опасно: &gt;25°C</text>
+              <text x="50" y="72" font-family="monospace" font-size="11" fill="#141414">комфорт: 10–20°C</text>
+              <text x="50" y="100" font-family="monospace" font-size="11" fill="#141414">мёрзнет: &lt;5°C</text>
+            </svg>
+          </div>
+          <div class="dcap">окно комфортной температуры</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-head"><span class="idx">04</span> Скелет и хондродистрофия <span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <div>
+          <p>Короткие лапы и плотный корпус связаны с хондродистрофией — особенностью роста хрящевой ткани конечностей (тот же механизм, что у такс и корги).</p>
+          <p>Укороченный хвост («полухвост») формируется за счёт видоизменённых последних позвонков; у части особей встречаются гемивертебры — врождённые деформации позвоночника.</p>
+          <span class="tag">остеология</span><span class="tag">позвоночник</span><span class="tag">хвост</span>
+        </div>
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 220 120">
+              <g stroke="#141414" stroke-width="3" fill="#fff">
+                <rect x="20" y="40" width="20" height="20"/><rect x="44" y="40" width="20" height="20"/>
+                <rect x="68" y="40" width="20" height="20"/><rect x="92" y="40" width="20" height="20"/>
+                <rect x="116" y="40" width="20" height="20"/><rect x="140" y="40" width="20" height="20"/>
+                <rect x="164" y="40" width="20" height="20"/>
+              </g>
+              <rect x="164" y="40" width="20" height="20" fill="#00C8EA"/>
+              <text x="150" y="90" font-family="monospace" font-size="11" fill="#141414">полухвост</text>
+              <path d="M174 62 q6 18 20 22" stroke="#141414" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+          <div class="dcap">хвостовые позвонки</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-head"><span class="idx">05</span> Уши-«летучие мыши» <span class="plus">+</span></button>
+      <div class="acc-body"><div class="acc-inner">
+        <div>
+          <p>В отличие от английского бульдога, у «француза» уши стоят: широкая основа, округлый край, направлены вперёд. Это породный стандарт, а не признак здоровья слуха.</p>
+          <p>Открытая ушная раковина хуже вентилируется — у части собак повышена склонность к отитам, поэтому складки и раковину нужно осматривать.</p>
+          <span class="tag">морфология</span><span class="tag">стандарт</span><span class="tag">слух</span>
+        </div>
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 200 140">
+              <path d="M70 120 Q60 40 90 30 Q100 60 100 90 Z" fill="#141414"/>
+              <path d="M130 120 Q140 40 110 30 Q100 60 100 90 Z" fill="#141414"/>
+              <ellipse cx="100" cy="110" rx="34" ry="26" fill="#141414"/>
+              <circle cx="90" cy="106" r="4" fill="#00C8EA"/><circle cx="110" cy="106" r="4" fill="#00C8EA"/>
+            </svg>
+          </div>
+          <div class="dcap">стоячие широкие уши</div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RANDOM FACT WIDGET -->
+<section class="wrap" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="rf reveal">
+    <div class="rfd"><img src="assets/bulldog-head.png" alt="бульдог"></div>
+    <div class="rftxt">
+      <div class="rlab">случайный факт · нажимай «ещё»</div>
+      <div class="rfbody" id="rfBody">Изначально «французских» бульдогов разводили в Ноттингеме — как карманных компаньонов кружевниц.</div>
+    </div>
+    <button class="btn ghost" id="rfBtn" style="border-color:var(--paper);color:var(--ink);background:var(--paper)">НАЖМИ →</button>
+  </div>
+</section>
+
+<!-- FACTS FLIP -->
+<section class="wrap" id="facts">
+  <span class="kicker reveal">карточки · клик, чтобы перевернуть</span>
+  <h2 class="sec reveal">Интересные факты</h2>
+  <p class="sec-note reveal">Наука, история и характер вперемешку. Нажми на карточку — она перевернётся.</p>
+  <div class="facts" id="factsGrid"></div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="wrap" id="why">
+  <span class="kicker reveal">отмечай причины · они запоминаются</span>
+  <h2 class="sec reveal">Почему именно он</h2>
+  <p class="sec-note reveal">Отмечай причины, которые важны лично тебе — счётчик собранного внизу.</p>
+  <div class="why">
+    <div class="why-list" id="whyList"></div>
+    <div class="why-art">
+      <div class="ring"></div>
+      <div class="playful"><img src="assets/bulldog-playful.png" alt="лёжащий бульдог"></div>
+    </div>
+  </div>
+  <p class="sec-note reveal" style="margin-top:24px;font-size:16px">Ты выбрал <b id="whyCount">0</b> из <b id="whyTotal">0</b> причин — и это уже аргумент в пользу породы.</p>
+</section>
+
+<!-- CARE -->
+<section class="wrap" id="care">
+  <span class="kicker reveal">биология диктует уход</span>
+  <h2 class="sec reveal">Здоровье и забота</h2>
+  <p class="sec-note reveal">Короткий список того, что реально нужно породе из-за её анатомии.</p>
+  <div class="care" id="careGrid"></div>
+</section>
+
+<!-- MOODBOARD / REFS -->
+<section class="wrap" id="board">
+  <span class="kicker reveal">мудборд · палитра · референсы</span>
+  <h2 class="sec reveal">Как это собрано</h2>
+  <p class="sec-note reveal">Единая графическая система проекта: бирюза + near-black + белый, шум/зерно, тяжёлый конденсированный гротеск.</p>
+  <div class="swatches reveal">
+    <div class="sw" style="background:#00C8EA"><span>#00C8EA</span></div>
+    <div class="sw" style="background:#00A9CC"><span>#00A9CC</span></div>
+    <div class="sw" style="background:#33D6F1"><span>#33D6F1</span></div>
+    <div class="sw" style="background:#141414"><span style="color:#141414;background:#fff">#141414</span></div>
+    <div class="sw" style="background:#fff"><span>#FFFFFF</span></div>
+  </div>
+  <div class="refs">
+    <div class="ref reveal"><b>Своя графика</b><p>Инфографика «ИГ ЗД1» — источник визуальной системы: брутализм, шум, чёрные плашки и круги.</p></div>
+    <div class="ref reveal"><b>Иллюстрации</b><p>4 бульдога сгенерированы в дуотоне и вырезаны в прозрачность, оживлены CSS-анимациями (float, sway, marquee, pop-in).</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">FRENCH BULLDOG · биология породы</div>
+    <div class="row">
+      <span>Кравченко Иван Леонидович</span><span>·</span><span>группа 1-МГ-2</span><span>·</span><span>СПбГУПТД</span><span>·</span><span>Задание 4 · интерактив · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<button class="btn solid" id="top" data-go="#top-sec" style="font-size:14px;padding:10px 14px">↑</button>
+
+<script>
+/* ---------- data ---------- */
+const facts=[
+ ["№1","История","Породу вывезли из Англии во Францию кружевницы; там карманных бульдогов довели до отдельного типа."],
+ ["№2","Дыхание","Из-за укороченной морды бульдог храпит и сопит — это физиология, а не привычка."],
+ ["№3","Потоотделение","Собаки потеют подушечками лап и охлаждаются дыханием, а не всей кожей."],
+ ["№4","Уши","Визитная карточка — стоячие уши «летучей мыши», широкие у основания."],
+ ["№5","Окрас","Тигровый (brindle) — доминантный признак, палевый чаще рецессивный."],
+ ["№6","Температура","Мерзнут при +5 и перегреваются выше +25: окно комфорта узкое."],
+ ["№7","Хвост","От рождения хвост короткий — это видоизменённые позвонки."],
+ ["№8","Голос","Лают мало; порода тихая — плюс для квартиры."],
+ ["№9","Скорость","Короткие лапы и тяжёлый корпус = спринтер не дальняк, а «до дивана»."]
+];
+const reasons=[
+ ["Компактность","Мало места и короткая шерсть — идеально для квартиры."],
+ ["Минимум выгула","Достаточно коротких прогулок: брахицефалу нельзя перегреваться."],
+ ["Тихий характер","Лает редко — соседи скажут спасибо."],
+ ["Дружелюбие","Ладит с детьми и другими животными, привязан к хозяину."],
+ ["Не нужен двор","Городская порода-компаньон, а не рабочий молосс."],
+ ["Живёт рядом 10+ лет","Достаточно долгий срок, чтобы успеть подружиться."]
+];
+const care=[
+ ["Дыхание","Не перегревать: прогулки утром/вечером, в жару — тень и вода."],
+ ["Складки","Протирать складки морды и хвоста — там скапливается влага и грязь."],
+ ["Уши","Осматривать раковину, беречь от отитов."],
+ ["Вес","Следить за массой: лишний вес добивает дыхание и суставы."],
+ ["Зубы","Скрежет и клещеобразный прикус — чистить и показывать ветеринару."],
+ ["Позвоночник","Ограничивать прыжки с высоты из-за риска гемивертебр."]
+];
+const factsRf=[
+ "Изначально «французских» бульдогов разводили в Ноттингеме — как карманных компаньонов кружевниц.",
+ "У бульдога нет «второго дыхания» в жару: перегревается быстрее большинства пород.",
+ "Стоячие уши появились уже во Франции — английские предки имели висячие.",
+ "Тигровый окрас — это не цвет шерсти, а рисунок распределения пигмента.",
+ "Бульдог храпит, потому что мягкое нёбо короче, чем нужно для узкого носового хода.",
+ "Короткий хвост — врождённая особенность позвонков, а не купирование.",
+ "Порода набирает вес незаметно: плотный костяк скрывает лишние килограммы.",
+ "Француз обожает людей больше, чем задачи: это компаньон, а не служба.",
+ "Им нужна прохладная комната летом — кондиционер не роскошь, а часть заботы."
+];
+
+/* ---------- marquee ---------- */
+const words=["BONJOUR","FRENCH BULLDOG","BAT EARS","BRACHY","SMILE","COMPANION","QUET"];
+let m="";for(let i=0;i<2;i++){words.forEach(w=>{m+=`<span>${w}<span class="md"><img src="assets/bulldog-side.png" style="width:100%"></span><b>◆</b></span>`});}
+document.getElementById('track').innerHTML=m;
+
+/* ---------- facts flip ---------- */
+const fg=document.getElementById('factsGrid');
+facts.forEach((f,i)=>{
+  const d=document.createElement('div');d.className='flip reveal';d.style.transitionDelay=(i%3*60)+'ms';
+  d.innerHTML=`<div class="flip-in">
+    <div class="face front"><div class="fn">${f[0]}</div><div class="ft">${f[1]}</div><div class="hint">клик ↻</div></div>
+    <div class="face back"><div class="bt">${f[1]}</div><p>${f[2]}</p></div>
+  </div>`;
+  d.addEventListener('click',()=>d.classList.toggle('f'));
+  fg.appendChild(d);
+});
+
+/* ---------- reasons ---------- */
+const wl=document.getElementById('whyList');let sel=0;
+reasons.forEach(r=>{
+  const d=document.createElement('div');d.className='reason reveal';
+  d.innerHTML=`<div class="chk">✓</div><div><div class="rt">${r[0]}</div><div class="rd">${r[1]}</div></div>`;
+  d.addEventListener('click',()=>{d.classList.toggle('on');sel=wl.querySelectorAll('.on').length;document.getElementById('whyCount').textContent=sel;});
+  wl.appendChild(d);
+});
+document.getElementById('whyTotal').textContent=reasons.length;
+
+/* ---------- care ---------- */
+const cg=document.getElementById('careGrid');let ci=0;
+care.forEach(c=>{
+  const d=document.createElement('div');d.className='ci reveal';
+  d.innerHTML=`<div class="ico">${++ci}</div><div><b>${c[0]}</b><span>${c[1]}</span></div>`;
+  cg.appendChild(d);
+});
+
+/* ---------- accordion ---------- */
+document.querySelectorAll('.acc-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const item=h.parentElement;const body=item.querySelector('.acc-body');
+    const open=item.classList.toggle('open');
+    body.style.maxHeight=open?body.scrollHeight+'px':0;
+  });
+});
+
+/* ---------- random fact ---------- */
+let rfIdx=0;
+function nextFact(){rfIdx=(rfIdx+1)%factsRf.length;const el=document.getElementById('rfBody');
+  el.style.opacity=0;setTimeout(()=>{el.textContent=factsRf[rfIdx];el.style.transition='opacity .3s';el.style.opacity=1;},160);}
+document.getElementById('rfBtn').addEventListener('click',nextFact);
+document.getElementById('heroFact').addEventListener('click',()=>{document.querySelector('.rf').scrollIntoView({behavior:'smooth'});nextFact();});
+
+/* ---------- nav + scroll progress ---------- */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth'});}));
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement.scrollTop/(document.documentElement.scrollHeight-innerHeight);
+  document.getElementById('progress').style.width=(s*100)+'%';
+});
+
+/* ---------- reveal + counters + bars ---------- */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+  e.target.classList.add('in');
+  e.target.querySelectorAll?.('.count').forEach(c=>animateCount(c));
+  e.target.querySelectorAll?.('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  if(e.target.classList.contains('stat')){}
+  io.unobserve(e.target);
+}});},{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* static verification mode: reveal everything without scrolling */
+if(location.search.indexOf('static')>-1){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  document.querySelectorAll('.count').forEach(c=>{c.textContent=c.dataset.to});
+  document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');}
+function animateCount(el){if(el._done)return;el._done=true;const to=+el.dataset.to;let n=0;const step=Math.max(1,Math.round(to/40));
+  const t=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(t);}el.textContent=n;},28);}
+</script>
+</body>
+</html>
